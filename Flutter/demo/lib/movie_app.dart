@@ -53,10 +53,13 @@ class Movie {
 
 // --- 2. The Service ---
 class MovieService {
-  final String apiKey = 'fc0e05ec4b520ebc043f282eb20effd0';
+  final String apiKey = const String.fromEnvironment('TMDB_DEMO_KEY');
   final String baseUrl = 'https://api.themoviedb.org/3';
 
   Future<List<Movie>> getMovies() async {
+    if (apiKey.isEmpty) {
+      throw StateError('Movie lookup disabled: configure a restricted local demo key');
+    }
     final response = await http.get(Uri.parse('$baseUrl/trending/movie/week?api_key=$apiKey'));
 
     if (response.statusCode == 200) {
